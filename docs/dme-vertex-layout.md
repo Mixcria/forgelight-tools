@@ -1,6 +1,6 @@
 # DME vertex layout — the declaration chain
 
-Tooling: `vertex-layout.js` / `verify-vertex-layout.js` in `h1z1-tools`, report at
+Tooling: `vertex-layout.js` / `verify-vertex-layout.js` in this repository, report at
 `_reports/dme-vertex-layout.md`.
 
 ## The layout is DECLARED; the scanners are only a fallback

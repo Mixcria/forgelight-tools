@@ -6,7 +6,7 @@ thing beside it is `SoundbanksInfo.xml`, and that file turns out to be worth
 more than the directory it is documenting.
 
 This note carries the measured findings. The pipeline itself is described in
-`h1z1-tools/unity-dropin/audio/INSTALL.md`.
+`unity/audio/INSTALL.md`.
 
 ---
 

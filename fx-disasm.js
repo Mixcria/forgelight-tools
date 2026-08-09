@@ -101,7 +101,7 @@ function main() {
     fs.mkdirSync(outDir, { recursive: true });
 
     // Read straight out of the pack at the manifest's offset — no full-pack
-    // index walk, and nothing is written back into h1z1-raw.
+    // index walk, and nothing is written back into the data directory.
     const packPath = path.join(manifest.source, entry.pack);
     const fd = fs.openSync(packPath, 'r');
     const buf = Buffer.alloc(entry.size);

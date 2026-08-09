@@ -106,7 +106,7 @@ changing the setting re-imports rather than re-converts.
 
 Every byte of the DME is accounted for and none of it is a parent index. Parents live in
 the `.mrn` the `.adr`'s `<AnimationNetwork>` names, an undocumented Morpheme memory image,
-partly decoded by `mrn-rig.js`, `mrn-anim.js`, `mrn-export-clip.js` in `h1z1-tools`.
+partly decoded by `mrn-rig.js`, `mrn-anim.js`, `mrn-export-clip.js` in this repository.
 
 A bind pose needs no parents — each bone's world matrix is just the inverse of its bind
 matrix — so characters rendered and deformed correctly before this and simply could not be
