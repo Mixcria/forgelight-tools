@@ -44,8 +44,9 @@ const { Assets } = require('./resolve-asset.js');
 const { parseDme } = require('./parse-dme.js');
 const { loadLayoutTable, findElement } = require('./vertex-layout.js');
 const dme2obj = require('./dme2obj.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 
 /* The pre-fix findUvs, verbatim, so the classification is against what actually
  * shipped rather than against a reconstruction of it. */

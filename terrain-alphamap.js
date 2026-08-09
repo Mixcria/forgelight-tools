@@ -42,10 +42,11 @@ const { parseCnk } = require('./parse-cnk');
 const { ddsToRgba, encodePng } = require('./dds2png');
 const ctg = require('./ctg');
 const { readEcos, layersFromEcos } = require('./terrain-eco');
+const { dataPath } = require('./paths');
 
 const DECOMPRESSOR = path.join(__dirname, 'bin', 'cnk-decompress.exe');
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const DEFAULT_ZONE_DIR = 'C:\\Dev\\h1z1-raw\\zone';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
+const DEFAULT_ZONE_DIR = dataPath('zone');
 const TILE_SIZE_M = 64;
 const MASK_SIDE = 128;
 const UNITY_RESOLUTIONS = [16, 32, 64, 128, 256, 512, 1024, 2048];

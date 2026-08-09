@@ -113,8 +113,9 @@ const { Assets } = require('./resolve-asset.js');
 const { parseDme } = require('./parse-dme.js');
 const { loadLayoutTable, findElement, readElement } = require('./vertex-layout.js');
 const dme2obj = require('./dme2obj.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

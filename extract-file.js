@@ -17,8 +17,9 @@
 const fs = require('fs');
 const path = require('path');
 const { readPack, readEntry, formatBytes } = require('./pack');
+const { DATA } = require('./paths');
 
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw';
+const DEFAULT_OUT = DATA;
 
 function parseArgs(argv) {
     const args = { pack: null, names: [], ext: null, out: DEFAULT_OUT };

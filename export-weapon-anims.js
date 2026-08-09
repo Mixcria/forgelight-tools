@@ -56,9 +56,10 @@ const path = require('path');
 
 const M = require('./mrn-anim.js');
 const { exportClip } = require('./mrn-export-clip.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MRN = 'C:\\Dev\\h1z1-raw\\anims-src\\ThirdPersonMalePhysicsX64.mrn';
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw\\anims';
+const DEFAULT_MRN = dataPath('anims-src', 'ThirdPersonMalePhysicsX64.mrn');
+const DEFAULT_OUT = dataPath('anims');
 
 /**
  * role -> clip name, without the doubled suffix.

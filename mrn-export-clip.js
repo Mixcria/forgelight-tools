@@ -92,8 +92,9 @@ const fs = require('fs');
 const path = require('path');
 const M = require('./mrn-anim.js');
 const { readRig } = require('./mrn-rig.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw\\anims';
+const DEFAULT_OUT = dataPath('anims');
 
 /** UnchangingDataNSA: one value per channel, one global quantisation range. */
 function readUnchanging(buf, chunk) {

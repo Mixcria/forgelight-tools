@@ -98,9 +98,10 @@ const { readZoneFlora } = require('./zone-flora');
 const { readEcos, layersFromEcos } = require('./terrain-eco');
 const { Assets } = require('./resolve-asset');
 const { encodePng } = require('./dds2png');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const DEFAULT_ZONE_DIR = 'C:\\Dev\\h1z1-raw\\zone';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
+const DEFAULT_ZONE_DIR = dataPath('zone');
 const TILE_SIZE_M = 64;
 const TILE_M2 = TILE_SIZE_M * TILE_SIZE_M;
 const HEIGHT_SCALE_M = 0.03125;          // matches cnk-region.js

@@ -70,8 +70,9 @@ const path = require('path');
 const { Assets, parseAdr } = require('./resolve-asset.js');
 const { ddsToRgba, encodePng } = require('./dds2png.js');
 const { KNOWN } = require('./jenkins.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 
 /* Unit-length tolerance for the normal fits. 0.1 is wide enough to absorb DXT
  * block error on a real normal map and far too narrow for an arbitrary image;

@@ -36,10 +36,11 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const { readPack, readEntry } = require('./pack');
+const { packDir, dataPath } = require('./paths');
 
-const PACK_DIR = 'C:\\h2z2\\Resources\\Assets';
-const MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw\\gear';
+const PACK_DIR = packDir();
+const MANIFEST = dataPath('manifest.json');
+const DEFAULT_OUT = dataPath('gear');
 const DDS2PNG = path.join(__dirname, 'dds2png.js');
 
 /**
@@ -142,7 +143,7 @@ function main() {
     // Which wearables convert-asset.js has actually produced geometry for.
     // Read from disk rather than assumed, so an item can never name a model
     // that is not there.
-    const ASSET_DIR = 'C:\\Dev\\h1z1-raw\\assets';
+    const ASSET_DIR = dataPath('assets');
     const convertedModels = new Set(
         fs.existsSync(ASSET_DIR)
             ? fs.readdirSync(ASSET_DIR).filter((d) =>

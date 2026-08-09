@@ -3,7 +3,7 @@
 The ground is blended from several surfaces per tile. `TerrainSplatBuilder`
 (`Assets/Editor/Terrain/`, menu **Noth1z1 → Terrain → Build And Assign Splat Layers**)
 builds the 23 `TerrainLayer` assets the zone's eco table names and writes a per-terrain
-alphamap into all 25 `TerrainData` assets. It reads `C:\Dev\h1z1-raw\terrain-unity\`,
+alphamap into all 25 `TerrainData` assets. It reads `$FORGELIGHT_DATA/terrain-unity/`,
 produced by `terrain-layers.js` and `terrain-alphamap.js`.
 
 ## `layerTextures` is not the layer list

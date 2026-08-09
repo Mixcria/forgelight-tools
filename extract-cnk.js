@@ -17,8 +17,9 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { Assets } = require('./resolve-asset');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 const DECOMPRESSOR = path.join(__dirname, 'bin', 'cnk-decompress.exe');
 
 function parseArgs(argv) {

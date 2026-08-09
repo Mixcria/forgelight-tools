@@ -5,7 +5,7 @@
  * extract-terrain-textures.js — pull the tiling ground material out of the pack.
  *
  * A deliberate converter run, in the same spirit as convert-asset.js: it reads
- * the pack and writes under h1z1-raw, and nothing on the Unity side ever writes
+ * the pack and writes under $FORGELIGHT_DATA, and nothing on the Unity side ever writes
  * back the other way.
  *
  * Output lands in terrain-textures/ rather than in assets/_textures/, because
@@ -39,9 +39,10 @@ const fs = require('fs');
 const path = require('path');
 const { Assets } = require('./resolve-asset.js');
 const { ddsToPng } = require('./dds2png.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw\\terrain-textures';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
+const DEFAULT_OUT = dataPath('terrain-textures');
 
 /* Colour, normal and specular — the shape a Unity TerrainLayer wants. The
  * normal is DXT5 and carries the DXT5nm swizzle, exactly as the prop normals

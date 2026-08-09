@@ -31,8 +31,9 @@ const fs = require('fs');
 const path = require('path');
 const { parseDme } = require('./parse-dme');
 const { formatBytes } = require('./pack');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 
 class Assets {
     constructor(manifestPath) {

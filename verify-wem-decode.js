@@ -48,9 +48,10 @@ const { execFileSync } = require('child_process');
 
 const { readMediaFormat } = require('./wwise');
 const { decodeWem, blockGeometry, checkBitrate } = require('./wem2wav');
+const { dataPath } = require('./paths');
 
 const DEFAULT_LIMIT = 96;
-const DEFAULT_REPORT = 'C:\\Dev\\h1z1-raw\\audio\\_reports\\wem-decode.json';
+const DEFAULT_REPORT = dataPath('audio', '_reports', 'wem-decode.json');
 
 /**
  * A seam this much worse than the block interior is a splice, not audio.

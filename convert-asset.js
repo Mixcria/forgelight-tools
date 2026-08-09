@@ -56,9 +56,10 @@ const { encodeUv1 } = require('./uv1-file.js');
 const { ddsToPng } = require('./dds2png.js');
 const { parseCdt, toObj } = require('./cdt2obj.js');
 const { resolveMaterialParams } = require('./material-params.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw\\assets';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
+const DEFAULT_OUT = dataPath('assets');
 
 /*
  * Tint semantics, resolved by hashing candidate names with the same Jenkins

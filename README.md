@@ -13,6 +13,50 @@ shaders traced instruction by instruction from DXBC.
 
 ---
 
+## Quick start
+
+```bash
+git clone https://github.com/Mixcria/forgelight-tools
+cd forgelight-tools
+node doctor.js
+```
+
+`doctor.js` finds your game install, tells you what it found, and tells you the
+one thing to fix if it did not. There are no dependencies to install — the
+decoders are plain Node with an empty `dependencies`.
+
+Then:
+
+```bash
+node build-manifest.js            # index every archive; ~8s over 256 packs
+node convert-asset.js SomeModel_LOD0.dme    # mesh + collision + textures
+```
+
+Two environment variables control everything, and `doctor.js` reports which of
+them was used:
+
+| variable | what it is | default |
+| --- | --- | --- |
+| `FORGELIGHT_GAME` | the game install — the folder containing `Resources/Assets` | auto-detected from the usual Steam locations |
+| `FORGELIGHT_DATA` | where extracted output goes | `./data`, which is gitignored |
+
+```bash
+FORGELIGHT_GAME="D:/Steam/steamapps/common/H1Z1" node doctor.js
+```
+
+### Which H1Z1 — this matters
+
+These decoders target the **2017 client, which shipped `.pack` archives**.
+
+The H1Z1 currently on Steam ships **`.pack2`** — a later, different container.
+PlanetSide 2 is `.pack2` as well. Nothing here reads it, and an install full of
+`.pack2` looks entirely valid from the outside: right folders, 17 GB of
+archives, and every tool reporting nothing found. `doctor.js` checks the
+extensions specifically and says so rather than letting you conclude the
+archive is empty. For `.pack2`, look at ps2ls.
+
+---
+
 ## What is actually decoded
 
 Confidence is stated per finding in `docs/`, and measured claims are separated
@@ -126,11 +170,31 @@ important slot.
 
 ---
 
+## The Unity side
+
+`unity/` is the importing half — the code that consumed all of the above. It is
+loose scripts to copy into an `Assets/` folder, not a package, and how portable
+each part is differs enough that `unity/README.md` states it per folder.
+
+The one worth taking on its own merits is **`unity/movement/`**: deterministic,
+side-effect-free locomotion built for client prediction and server replay, with
+edit-mode tests, depending on nothing but Unity and Fish-Net. The model it
+implements is H1Z1's, measured off the animation, but the tuning is a plain
+ScriptableObject — change the numbers and it is your game's movement with the
+determinism properties intact.
+
+Also there: the Wwise audio importer, the terrain and flora importers, and two
+ForgeLight effects reimplemented from the traced DXBC.
+
+---
+
 ## Requirements
 
-- Node.js (the decoders are plain JS, no dependencies)
+- Node.js 16+ (the decoders are plain JS, no dependencies)
 - .NET SDK and a C++ compiler only if you rebuild `src/` — see the build scripts
 - RenderDoc, for `renderdoc-extract.py`
+- ffmpeg, only to re-run the audio decoder verification
+- Unity 6 with URP, only for `unity/`
 
 Most scripts take a manifest built by `build-manifest.js` over your own game
 install, and print usage when run with no arguments.
@@ -154,3 +218,16 @@ this repository; the format findings stand on their own.
 Nothing here is complete, and the notes say where they are not — `[INFERRED]`
 tags, open questions, and the failed hypotheses that were tested and rejected.
 Those rejections are often the most useful part.
+
+The project this came out of is finished and is not being continued. Issues and
+pull requests are welcome but may go unanswered; fork freely.
+
+---
+
+## Licence
+
+MIT — see [`LICENSE`](LICENSE).
+
+That covers the code and the notes in this repository. It grants nothing in
+H1Z1, PlanetSide 2 or ForgeLight, and nothing in any asset these tools produce.
+Those belong to their publisher. What you extract is not yours to redistribute.

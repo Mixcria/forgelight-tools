@@ -31,9 +31,10 @@ const path = require('path');
 const { Assets } = require('./resolve-asset');
 const { ddsToRgba, encodePng } = require('./dds2png');
 const { readEcos, layersFromEcos, TILE_SIZE_M } = require('./terrain-eco');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const DEFAULT_ZONE_DIR = 'C:\\Dev\\h1z1-raw\\zone';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
+const DEFAULT_ZONE_DIR = dataPath('zone');
 
 /** Smallest repeat distance shipped, whatever detailScale derives. */
 const MIN_REPEAT_M = 0.25;

@@ -2,10 +2,11 @@
 #
 # Runs HEADLESS against the standalone replay API, so it needs no UI interaction:
 #
-#   "C:\Program Files\RenderDoc\qrenderdoc.exe" --python C:\Dev\h1z1-tools\renderdoc-extract.py
+#   "C:\Program Files\RenderDoc\qrenderdoc.exe" --python path/to/renderdoc-extract.py
 #
 # The capture path is read from RDC_CAPTURE, or defaults to the newest .rdc in
-# RenderDoc's temp folder. Output: h1z1-raw/_reports/renderdoc-extract.json.
+# RenderDoc's temp folder. Output goes to $FORGELIGHT_DATA/_reports/ (see
+# paths.js for what that variable means); override it with RDC_OUT.
 #
 # ---------------------------------------------------------------------------
 # WHY. The .dx11efb disassembly gives the ARITHMETIC. Only a capture gives the
@@ -29,7 +30,10 @@
 
 import json, os, sys, glob, traceback
 
-OUT = r'C:\Dev\h1z1-raw\_reports\renderdoc-extract.json'
+# Mirrors paths.js: FORGELIGHT_DATA is the extraction output root, defaulting
+# to ./data beside this script. RDC_OUT overrides the whole path.
+_DATA = os.environ.get('FORGELIGHT_DATA') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+OUT = os.environ.get('RDC_OUT') or os.path.join(_DATA, '_reports', 'renderdoc-extract.json')
 TEMP = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Temp', 'RenderDoc')
 
 

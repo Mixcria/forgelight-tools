@@ -71,8 +71,9 @@
 
 const fs = require('fs');
 const { oneAtATime } = require('./jenkins.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 const MATERIALS_XML = 'materials_3.xml';
 
 /*

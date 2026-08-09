@@ -35,8 +35,9 @@ const fs = require('fs');
 const path = require('path');
 const { readBank, readMediaFormat } = require('./wwise');
 const { blockGeometry } = require('./wem2wav');
+const { dataPath } = require('./paths');
 
-const AUDIO_DIR = 'C:\\Dev\\h1z1-raw\\audio';
+const AUDIO_DIR = dataPath('audio');
 const BANK_DIR = path.join(AUDIO_DIR, 'banks');
 const WEM_DIR = path.join(AUDIO_DIR, 'wem');
 const INFO = path.join(AUDIO_DIR, 'SoundbanksInfo.xml');

@@ -1,0 +1,31 @@
+{
+  "name": "forgelight-tools",
+  "version": "1.0.0",
+  "description": "Decoders and measured format notes for ForgeLight engine assets (H1Z1, PlanetSide 2)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "doctor": "node doctor.js",
+    "manifest": "node build-manifest.js"
+  },
+  "keywords": [
+    "forgelight",
+    "h1z1",
+    "planetside",
+    "reverse-engineering",
+    "file-format",
+    "dme",
+    "mrn",
+    "cnk",
+    "wwise",
+    "dxbc"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mixcria/forgelight-tools"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

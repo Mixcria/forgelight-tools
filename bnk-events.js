@@ -30,8 +30,9 @@ const path = require('path');
 
 const { readBank } = require('./wwise');
 const { readHierarchy, buildTree, treeMedia, flattenLayers, branchLabels, hashName } = require('./wwise-hirc');
+const { dataPath } = require('./paths');
 
-const AUDIO_DIR = 'C:\\Dev\\h1z1-raw\\audio';
+const AUDIO_DIR = dataPath('audio');
 const BANK_DIR = path.join(AUDIO_DIR, 'banks');
 const CATALOGUE = path.join(AUDIO_DIR, 'audio-catalogue.json');
 const DEFAULT_OUT = path.join(AUDIO_DIR, 'audio-events.json');

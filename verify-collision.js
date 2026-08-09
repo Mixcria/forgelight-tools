@@ -27,6 +27,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { dataPath } = require('./paths');
 
 function objBounds(file) {
     const lo = [Infinity, Infinity, Infinity];
@@ -48,7 +49,7 @@ function objBounds(file) {
 }
 
 function main() {
-    const root = process.argv[2] || 'C:/Dev/h1z1-raw/assets';
+    const root = process.argv[2] || dataPath('assets');
     const dirs = fs.readdirSync(root, { withFileTypes: true })
         .filter((d) => d.isDirectory() && d.name !== '_textures').map((d) => d.name);
 

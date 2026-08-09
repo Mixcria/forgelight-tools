@@ -34,9 +34,10 @@ const path = require('path');
 const { Assets } = require('./resolve-asset.js');
 const { parseDme } = require('./parse-dme.js');
 const { resolveMaterialParams } = require('./material-params.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_ASSETS = 'C:\\Dev\\h1z1-raw\\assets';
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_ASSETS = dataPath('assets');
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 
 const MATERIALS_NOTE =
     'materials[] is the DMAT parameter block: the effect uniforms, keyed by Jenkins over the name ' +

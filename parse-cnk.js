@@ -174,7 +174,7 @@ function parseCnk0(buffer) {
         t.spanCount = r.u32();
         /*
          * Channel count of the tile's blend mask: max(ecoCount - 1, 0), exact on
-         * all 1056 tiles of the 66 CNK0 chunks in h1z1-raw/cnk. Observed pairs
+         * all 1056 tiles of the 66 CNK0 chunks in $FORGELIGHT_DATA/cnk. Observed pairs
          * are eco 0/3/4/5 -> mask 0/2/3/4; only the 32 unauthored eco=0 tiles
          * need the clamp.
          *

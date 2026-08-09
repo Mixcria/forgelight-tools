@@ -1,0 +1,16 @@
+{
+    "name": "Noth1z1.Movement",
+    "rootNamespace": "Noth1z1.Movement",
+    "references": [
+        "FishNet.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

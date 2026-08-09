@@ -51,10 +51,11 @@
 
 const fs = require('fs');
 const path = require('path');
+const { dataPath } = require('./paths');
 
-const DEFAULT_SKY = 'C:/Dev/h1z1-raw/lighting/sky_Z.xml';
-const DEFAULT_DATASHEET = 'C:/Dev/h1z1-raw/lighting/Lighting_Z2.txt';
-const DEFAULT_OUT = 'C:/Dev/h1z1-raw/schema';
+const DEFAULT_SKY = dataPath('lighting', 'sky_Z.xml');
+const DEFAULT_DATASHEET = dataPath('lighting', 'Lighting_Z2.txt');
+const DEFAULT_OUT = dataPath('schema');
 
 /* The fog Color curve is authored to 255,255,255 across every keyframe, above a
  * comment from the file's own author saying the newer fog implementation reads
@@ -462,7 +463,7 @@ function main() {
         if (!fs.existsSync(f)) {
             console.error(`missing input: ${f}`);
             console.error('Extract it first, e.g.:');
-            console.error('  node extract-file.js "C:\\h2z2\\Resources\\Assets\\Assets_034.pack" sky_Z.xml --out C:\\Dev\\h1z1-raw\\lighting');
+            console.error('  node extract-file.js "$FORGELIGHT_GAME\\Resources\\Assets\\Assets_034.pack" sky_Z.xml --out $FORGELIGHT_DATA\\lighting');
             process.exit(1);
         }
     }

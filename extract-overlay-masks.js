@@ -52,8 +52,9 @@ const fs = require('fs');
 const path = require('path');
 const { Assets, parseAdr } = require('./resolve-asset.js');
 const { ddsToRgba, encodePng } = require('./dds2png.js');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 
 /** One channel as a greyscale RGBA PNG. */
 function channelPng(rgba, width, height, channel) {

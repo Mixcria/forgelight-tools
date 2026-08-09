@@ -11,7 +11,7 @@
  * for all 9,203 media files ("SFX\Weapons\M9\WEAP_M9_Fire_01.wav"), which is
  * the difference between a corpus of numbered blobs and one you can search.
  *
- * Read-only against the game directory. Writes to `C:\Dev\h1z1-raw\audio\`.
+ * Read-only against the game directory. Writes to `$FORGELIGHT_DATA\audio\`.
  *
  * Usage:
  *   node extract-audio.js                       all PC banks
@@ -23,11 +23,12 @@
 const fs = require('fs');
 const path = require('path');
 const { readPack, readEntry, formatBytes } = require('./pack');
+const { gamePath, packDir, dataPath } = require('./paths');
 
-const PACK_DIR = 'C:\\h2z2\\Resources\\Assets';
-const MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const SOUNDBANKS_INFO = 'C:\\h2z2\\Resources\\Audio\\pc9\\SoundbanksInfo.xml';
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw\\audio';
+const PACK_DIR = packDir();
+const MANIFEST = dataPath('manifest.json');
+const SOUNDBANKS_INFO = gamePath('Resources', 'Audio', 'pc9', 'SoundbanksInfo.xml');
+const DEFAULT_OUT = dataPath('audio');
 
 /** Wwise bank magic. A pack entry that is not this has been mis-resolved. */
 const BKHD = 'BKHD';

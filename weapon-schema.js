@@ -24,9 +24,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const { dataPath } = require('./paths');
 
 const DEFAULT_SRC = 'C:/h1z1project/reference/h1z1-server/data/2016/dataSources';
-const DEFAULT_OUT = 'C:/Dev/h1z1-raw/schema';
+const DEFAULT_OUT = dataPath('schema');
 
 /* Cap on how many distinct values are tracked per field. Enough to tell a flag
  * or enum from a continuous quantity, without retaining every float. */

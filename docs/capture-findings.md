@@ -3,7 +3,7 @@
 2026-08-09. An 806 MB RenderDoc capture of the real 2017 client, 864 draws,
 taken in-world on the private server in `C:\h1z1project`. Extracted headlessly
 by `h1z1-tools/renderdoc-extract.py`; raw output in
-`h1z1-raw/_reports/renderdoc-extract.json`, which is not version controlled and
+`$FORGELIGHT_DATA/_reports/renderdoc-extract.json`, which is not version controlled and
 is reproducible by re-running the script.
 
 **The disassembly gives the arithmetic. Only a capture gives the values.** Three

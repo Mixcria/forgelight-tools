@@ -37,8 +37,9 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 const DISASM = path.join(__dirname, 'bin', 'fx-disasm', 'fx-disasm.exe');
 const DEFAULT_EXT = '.dx11efb';
 

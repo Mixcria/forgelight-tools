@@ -378,7 +378,7 @@ The animation container is not in the repo. To redo any of this:
 
 ```
 # 1. Extract the container (37.9 MB) from the 2017 archive.
-node extract-file.js "C:/h2z2/Resources/Assets/Assets_038.pack" \
+node extract-file.js "$FORGELIGHT_GAME/Resources/Assets/Assets_038.pack" \
      ThirdPersonMalePhysicsX64.mrn --out <scratch>
 
 # 2. List the clips, with durations.

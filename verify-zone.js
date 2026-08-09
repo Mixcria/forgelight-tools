@@ -27,8 +27,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const { dataPath } = require('./paths');
 
-const DEFAULT_MANIFEST = 'C:/Dev/h1z1-raw/manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 
 function resolveNames(objects, manifestPath) {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));

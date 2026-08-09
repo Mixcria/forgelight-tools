@@ -28,8 +28,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const { dataPath } = require('./paths');
 
-const AUDIO_DIR = 'C:\\Dev\\h1z1-raw\\audio';
+const AUDIO_DIR = dataPath('audio');
 const DEFAULT_MAP = path.join(__dirname, 'audio-map.json');
 const CATALOGUE = path.join(AUDIO_DIR, 'audio-catalogue.json');
 const EVENTS = path.join(AUDIO_DIR, 'audio-events.json');

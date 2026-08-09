@@ -13,12 +13,15 @@
  * (first pack in numeric order), and `duplicates` holds the full list of
  * locations for the names that appear more than once, so nothing is lost.
  *
- * Usage: node build-manifest.js <assets-dir> <out.json>
+ * Usage: node build-manifest.js [assets-dir] [out.json]
+ *
+ * Both default to the resolved paths — see paths.js and `node doctor.js`.
  */
 
 const fs = require('fs');
 const path = require('path');
 const { readPack, formatBytes } = require('./pack');
+const { packDir, dataPath, requireGame } = require('./paths');
 
 function listPacks(dir) {
     return fs
@@ -89,11 +92,25 @@ function build(dir) {
 }
 
 function main() {
-    const [dir, out] = process.argv.slice(2);
-    if (!dir || !out) {
-        console.error('usage: node build-manifest.js <assets-dir> <out.json>');
-        process.exit(2);
+    /*
+     * Both arguments are optional. With none, the resolved game install and
+     * output directory are used — which is the whole point of paths.js: the
+     * first command someone runs should not require them to already know
+     * where their own install put the archives.
+     */
+    const [dirArg, outArg] = process.argv.slice(2);
+
+    if (dirArg === '--help' || dirArg === '-h') {
+        console.error('usage: node build-manifest.js [assets-dir] [out.json]');
+        console.error('  defaults: $FORGELIGHT_GAME/Resources/Assets -> $FORGELIGHT_DATA/manifest.json');
+        console.error('  run `node doctor.js` to see what those resolve to');
+        process.exit(0);
     }
+
+    const dir = dirArg || requireGame() && packDir();
+    const out = outArg || dataPath('manifest.json');
+
+    fs.mkdirSync(path.dirname(out), { recursive: true });
 
     const started = Date.now();
     const r = build(dir);

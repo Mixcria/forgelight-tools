@@ -35,9 +35,10 @@ const { execFileSync } = require('child_process');
 const { Assets } = require('./resolve-asset');
 const { parseCnk } = require('./parse-cnk');
 const { TILE_VERTS, TILE_STEP, TILE_SIZE_M, HEIGHT_SCALE_M } = require('./cnk-region');
+const { dataPath } = require('./paths');
 
 const DECOMPRESSOR = path.join(__dirname, 'bin', 'cnk-decompress.exe');
-const DEFAULT_MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
+const DEFAULT_MANIFEST = dataPath('manifest.json');
 const UNITY_RESOLUTIONS = [33, 65, 129, 257, 513, 1025, 2049, 4097];
 const METRES_PER_SAMPLE = TILE_SIZE_M / TILE_STEP; // 64 / 64 = 1
 

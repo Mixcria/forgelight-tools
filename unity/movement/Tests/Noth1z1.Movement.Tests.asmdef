@@ -1,0 +1,25 @@
+{
+    "name": "Noth1z1.Movement.Tests",
+    "rootNamespace": "Noth1z1.Tests",
+    "references": [
+        "Noth1z1.Movement",
+        "Noth1z1.Movement.Checks",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

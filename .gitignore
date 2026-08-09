@@ -1,11 +1,18 @@
-# Build output — src/ has the sources and build scripts
-bin/
-obj/
-*.exe
-*.dll
-*.pdb
+# Extraction output. Everything under here is derived from the game archives —
+# it is the publisher's, not yours, and must never be committed or published.
+# The path is configurable (FORGELIGHT_DATA); this covers the default.
+/data/
+
+# Older/other default locations, in case a checkout still points at one.
+/h1z1-raw/
+/out/
+/assets/
+/_reports/
+manifest.json
 
 # Anything read out of a game install. None of it belongs in this repo.
+# Belt and braces: the directory rules above should already cover these, but a
+# stray extraction into the repo root is exactly the accident worth catching.
 *.pack
 *.pack2
 *.dme
@@ -17,9 +24,22 @@ obj/
 *.dds
 *.wem
 *.bnk
-manifest.json
-assets/
-out/
-_reports/
 
+# Build output — src/ has the sources and build scripts
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+
+# Node
 node_modules/
+npm-debug.log*
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+Thumbs.db

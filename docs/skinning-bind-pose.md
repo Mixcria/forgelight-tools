@@ -153,7 +153,7 @@ though it is verified against `ThirdPersonMalePhysicsX64.mrn` only; `mrn-rig.js`
 into that one file specifically and needs its equivalents located before it reads another.
 
 `mrn-export-clip.js` emits one clip as JSON — per-bone local TRS tracks, Unity convention,
-rig bone names, resolved parent indices — to `C:\Dev\h1z1-raw\anims`, so the Unity side is
+rig bone names, resolved parent indices — to `$FORGELIGHT_DATA/anims`, so the Unity side is
 a loop over `AnimationClip.SetCurve`. It deliberately does **not** write a `.anim`: Unity
 YAML is off-limits by project rule.
 

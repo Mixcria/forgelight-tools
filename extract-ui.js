@@ -28,7 +28,7 @@
  *   node extract-ui.js <Window.gfx> [<Window.gfx>...] [--out <dir>] [--no-png]
  *   node extract-ui.js --names <name> [<name>...]   extract loose files (icons)
  *
- * Output (default C:\Dev\h1z1-raw\ui):
+ * Output (default $FORGELIGHT_DATA\ui):
  *   <Window>.gfx          the container, as packed
  *   <Window>.swf          the decompressed body, re-headered as an FWS
  *   <Window>.strings.txt  printable strings, incl. the image reference list
@@ -42,10 +42,11 @@ const zlib = require('zlib');
 const { execFileSync } = require('child_process');
 
 const { readPack, readEntry } = require('./pack');
+const { packDir, dataPath } = require('./paths');
 
-const PACK_DIR = 'C:\\h2z2\\Resources\\Assets';
-const MANIFEST = 'C:\\Dev\\h1z1-raw\\manifest.json';
-const DEFAULT_OUT = 'C:\\Dev\\h1z1-raw\\ui';
+const PACK_DIR = packDir();
+const MANIFEST = dataPath('manifest.json');
+const DEFAULT_OUT = dataPath('ui');
 const DDS2PNG = path.join(__dirname, 'dds2png.js');
 
 /** `img` followed by the exporter's 64-bit decimal hash. Nothing else matches. */
