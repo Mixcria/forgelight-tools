@@ -10,7 +10,7 @@ namespace Noth1z1.Movement
     /// which is what lets the client predict a tick locally and the server
     /// replay that same tick and agree.
     ///
-    /// Deliberately absent, per CLAUDE.md:
+    /// Deliberately absent:
     ///   - Time.deltaTime / Time.time  -> dt is supplied by the tick
     ///   - UnityEngine.Random          -> unsynced by definition
     ///   - Physics raycasts / overlaps -> reached through IMovementCollider

@@ -1,8 +1,8 @@
-# Handover — flora detail import (Unity side)
+# Flora detail import (Unity side)
 
-The extraction side is finished and committed. What remains is a Unity editor
-importer that reads `flora.json` and writes detail prototypes and detail layers
-into the 25 `TerrainData` assets.
+The extraction side is finished. What this covers is the Unity editor importer
+that reads `flora.json` and writes detail prototypes and detail layers into the
+25 `TerrainData` assets.
 
 Written outside the Unity project deliberately, following the same convention as
 `TerrainLayerBuilder.cs`.
@@ -11,9 +11,9 @@ Written outside the Unity project deliberately, following the same convention as
 `Assets/Editor/Zone/TerrainDetailBuilder.cs` and run
 `Noth1z1/Zone/Import Flora Detail (first 3 terrains)` before the 25-terrain item.
 
-It has **not been compiled or run** — the Editor held the project locked when it
-was written, and dropping an uncompiled file into a live session would have
-halted script compilation for everyone in it. What was verified without Unity:
+**Treat it as unrun.** It has not been compiled or executed against a live
+Editor, so budget for a first-run fix. What *was* verified without Unity, and
+how:
 
 - Its PNG reader was ported back to Node and run over all 835 maps. Every
   instance sum and populated-cell count reproduces the manifest exactly, so the

@@ -316,8 +316,8 @@ public for the HUD and the animation layer.
 layer's edge source and is incremented inside `DrawShot` — the one point both
 firing paths run through, the owner's predicted shot and the observers'
 broadcast. So audio fires for exactly the shots that were drawn, on every peer,
-with the muzzle flash's timing. CLAUDE.md's reason for it being a counter rather
-than a bool applies unchanged: at 500 rpm a bool would have to be cleared inside
+with the muzzle flash's timing. The reason it is a counter rather than a bool
+applies unchanged: at 500 rpm a bool would have to be cleared inside
 a window shorter than one frame at low frame rates, so shots would go silent
 precisely when the frame rate is worst.
 
@@ -357,7 +357,7 @@ frame, against a pool that erodes.
 
 ### The listener is the cull-distance bug, in audio
 
-CLAUDE.md records that `ZonePropTuning`'s entire output went to a camera that
+`ZonePropTuning`'s entire output once went to a camera that
 stops rendering the moment you press Play: `PlayerCameraRig` disables the
 scene's Main Camera and hands over to the player's own, spawned from a prefab.
 

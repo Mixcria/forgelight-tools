@@ -1,7 +1,8 @@
 // -----------------------------------------------------------------------------
 // DROP-IN. Copy this file to:  Assets/Editor/Zone/TerrainDetailBuilder.cs
 //
-// This is a copy of what is already in the project — edit both or neither.
+// Unlike TerrainLayerBuilder, this one has run — twice, and the history is
+// worth keeping because both attempts were wrong in instructive ways.
 //
 // Two versions have run. The first put everything on the mesh path: placement,
 // density and scale were right, but 38 of 40 prototypes drew white. The second

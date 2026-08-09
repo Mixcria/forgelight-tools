@@ -1,8 +1,9 @@
 // -----------------------------------------------------------------------------
 // DROP-IN. Copy this file to:  Assets/Editor/Zone/TerrainLayerBuilder.cs
 //
-// It is delivered outside the Unity project on purpose — another agent was
-// working in the repo when it was written, so nothing was placed there directly.
+// It lives outside the Unity project on purpose: an Editor script that fails to
+// compile takes down script compilation for the whole project, so these are
+// staged and copied in deliberately rather than dropped into Assets/.
 // Copying it in is all that is required; Unity generates the .meta itself.
 // -----------------------------------------------------------------------------
 

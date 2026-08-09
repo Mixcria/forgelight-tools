@@ -38,7 +38,7 @@ namespace Noth1z1.Audio
         ///
         /// `QueryTriggerInteraction.Ignore` matters here for the same reason it
         /// does in the weapon trace: the imported lakes are TRIGGER mesh
-        /// colliders (see CLAUDE.md on water), so including triggers would make
+        /// colliders, as the note on water records, so including triggers would make
         /// every shoreline read as solid water and every lake bed unreachable.
         /// Water is detected separately, by the caller, from the swim volume.
         /// </summary>

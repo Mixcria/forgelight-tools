@@ -53,7 +53,7 @@
 
   "sounds": [
     {
-      "_section": "Front-end music. The lobby theme the user asked for, and the cues around a match.",
+      "_section": "Front-end music. The lobby theme, and the cues around a match.",
       "id": "music.main_menu",
       "media": ["MX_KotK/**/MX_KotK_Main_Theme_D4926A53.wem"],
       "category": "music", "bus": "music", "spatial": 0, "loop": true, "volume": 0.85,

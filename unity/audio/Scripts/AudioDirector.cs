@@ -9,8 +9,8 @@ namespace Noth1z1.Audio
     /// ---------------------------------------------------------------------
     /// A DEDICATED SERVER MUST NOT MAKE A SOUND, AND MUST NOT COST ANYTHING
     ///
-    /// CLAUDE.md's standing rule is that nothing may assume the server has a
-    /// local player, a camera or a rendered scene. Audio is the sharpest case:
+    /// The standing rule in this project is that nothing may assume the server
+    /// has a local player, a camera or a rendered scene. Audio is the sharpest case:
     /// a headless build has no <see cref="AudioListener"/>, so every
     /// <c>PlayOneShot</c> is pure waste — allocation, a voice, a distance
     /// calculation — for something nobody can hear, on the machine that is

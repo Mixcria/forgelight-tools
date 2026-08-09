@@ -24,10 +24,10 @@ namespace Noth1z1.EditorTools
     /// PlayerMovement lives where it lives, and the only fix is to give the
     /// movement code an asmdef of its own.
     ///
-    /// That is a change to the whole project's assembly structure — CLAUDE.md
-    /// records that there are no asmdefs and that everything compiles into one
-    /// Assembly-CSharp — so it is the user's call rather than a detail to slip in
-    /// alongside a movement change. It is recommended, and it is written up in
+    /// That is a change to the whole project's assembly structure — there were
+    /// no asmdefs, and everything compiled into a single Assembly-CSharp — so it
+    /// is a deliberate decision rather than a detail to slip in alongside a
+    /// movement change. It is recommended, and it is written up in
     /// docs/movement-model.md.
     ///
     /// Meanwhile the assertions themselves are the valuable part and none of them

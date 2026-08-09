@@ -15,7 +15,7 @@ namespace Noth1z1.Audio
     /// same value here means the breathing changes on the frame sprinting
     /// actually becomes impossible, rather than a round trip later.
     ///
-    /// CLAUDE.md makes that point about the stamina BAR and it applies with more
+    /// That point was first made about the stamina BAR, and it applies with more
     /// force to the breath: a bar that lags is a cosmetic annoyance, but a
     /// player who is audibly exhausted while still sprinting is telling the
     /// listener something false.
@@ -167,7 +167,7 @@ namespace Noth1z1.Audio
         /// <summary>
         /// Pain and death, from the health SyncVar's own change event.
         ///
-        /// Health is NOT predicted — CLAUDE.md is explicit that it feeds nothing
+        /// Health is NOT predicted — it feeds nothing at all
         /// in the move function, so it is a plain SyncVar and arrives from the
         /// server. That makes `HealthChanged` the right and only edge: it fires
         /// on every peer at the moment the authoritative value moves, so the

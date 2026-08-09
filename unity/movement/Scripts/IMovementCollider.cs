@@ -178,7 +178,7 @@ namespace Noth1z1.Movement
     /// room to grow.
     ///
     /// This interface exists so that <see cref="PlayerMovement.Move"/> can have
-    /// collision without reaching for it. CLAUDE.md bars physics queries from
+    /// collision without reaching for it. Physics queries are barred from
     /// movement code because scene state is a hidden input, and a hidden input
     /// is what makes a replayed tick disagree with the original. Passing the
     /// world in as an argument keeps Move a function of its arguments — the same
@@ -204,7 +204,7 @@ namespace Noth1z1.Movement
     /// PhysicsMode.TimeManager moves the step onto the tick, so a tick and the
     /// world state it sees advance together and a replay of tick N always
     /// queries the world as of tick N. That is why the two changes had to land
-    /// together, and why the deferral in CLAUDE.md pointed at this moment.
+    /// together, and why this was deferred until both could.
     ///
     /// What still has to hold, and is not enforced anywhere:
     ///

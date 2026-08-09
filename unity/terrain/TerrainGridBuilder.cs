@@ -21,7 +21,7 @@ namespace Noth1z1.EditorTools
     /// placement data produced by the extraction pipeline, under the ForgeLight
     /// data root (see ForgeLightPaths).
     ///
-    /// CLAUDE.md forbids hand-editing .unity YAML, so the 25-terrain grid is
+    /// Hand-editing .unity YAML is not allowed here, so the 25-terrain grid is
     /// constructed in code. Re-running is the supported way to update it: every
     /// terrain in the scene is removed and every generated TerrainData asset is
     /// deleted before anything is created, so a second run leaves the same result
@@ -286,7 +286,7 @@ namespace Noth1z1.EditorTools
                 return;
 
             // AssetDatabase.CreateFolder generates the .meta itself, which is the
-            // only allowed way to make one (CLAUDE.md).
+            // only allowed way to make one.
             string parent = Path.GetDirectoryName(DataFolder).Replace('\\', '/');
             string leaf = Path.GetFileName(DataFolder);
             if (!AssetDatabase.IsValidFolder(parent))

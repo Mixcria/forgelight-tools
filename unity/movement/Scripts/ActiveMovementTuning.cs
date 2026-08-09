@@ -5,7 +5,7 @@ namespace Noth1z1.Movement
     /// tick, and the one place in movement code where a mutable static is
     /// allowed to exist.
     ///
-    /// CLAUDE.md and <see cref="PlayerMoveState"/> both name statics as hidden
+    /// <see cref="PlayerMoveState"/> names statics as hidden
     /// inputs that break reconciliation, so this needs justifying rather than
     /// waving through. The justification is that the mutation is compiled out of
     /// anything that is not the Editor:

@@ -55,7 +55,7 @@ namespace Noth1z1.EditorTools
              * this tool skipped.
              *
              * FindObjectsByType is O(scene) and would be forbidden in per-tick
-             * code by CLAUDE.md. This is an editor menu item that runs on a
+             * code. This is an editor menu item that runs on a
              * click, which is the case that rule explicitly is not about. */
             Terrain[] terrains = Object.FindObjectsByType<Terrain>(
                 FindObjectsInactive.Include, FindObjectsSortMode.None);

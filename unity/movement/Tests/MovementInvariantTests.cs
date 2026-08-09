@@ -11,8 +11,8 @@ namespace Noth1z1.Tests
     ///
     /// WHY THIS IS A DRIVER AND NOT A REWRITE. The assertions themselves are not
     /// duplicated here, and deliberately so. MovementSelfCheck carries an
-    /// analytic stub world, and CLAUDE.md records what happened the one time that
-    /// world disagreed with the real collider: the prone capsule sank through the
+    /// analytic stub world, and what happened the one time that world disagreed
+    /// with the real collider is the reason for this file: the prone capsule sank through the
     /// map while the stub-backed check passed, because the stub computed its
     /// bounds with the same wrong model as the code under test. A second
     /// hand-written copy of those assertions would be a third implementation of

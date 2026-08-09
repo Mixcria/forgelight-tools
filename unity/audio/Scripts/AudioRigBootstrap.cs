@@ -9,7 +9,7 @@ namespace Noth1z1.Audio
     /// ---------------------------------------------------------------------
     /// THE LISTENER PROBLEM IS THE CULL-DISTANCE BUG, IN AUDIO
     ///
-    /// CLAUDE.md records that `ZonePropTuning`'s entire output went to a camera
+    /// `ZonePropTuning`'s entire output once went to a camera
     /// that stops rendering the moment you press Play: `PlayerCameraRig`
     /// disables the scene's Main Camera at runtime and hands over to the
     /// player's own, spawned from a prefab. Nothing reported a failure because

@@ -17,8 +17,8 @@ namespace Noth1z1.Audio
     /// shots that were drawn, on every peer, with the same timing the muzzle
     /// flash gets.
     ///
-    /// CLAUDE.md explains why it is a counter and not an event or a bool, and
-    /// the reasoning applies here unchanged: at 500 rpm a bool would have to be
+    /// It is a counter and not an event or a bool for a reason that applies
+    /// here unchanged: at 500 rpm a bool would have to be
     /// cleared inside a window shorter than one frame at low frame rates, so
     /// shots would go silent precisely when the frame rate is worst. A counter
     /// cannot lose an edge — it can only be read late, and reading it late plays
