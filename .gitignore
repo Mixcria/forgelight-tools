@@ -1,0 +1,25 @@
+# Build output — src/ has the sources and build scripts
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+
+# Anything read out of a game install. None of it belongs in this repo.
+*.pack
+*.pack2
+*.dme
+*.dma
+*.adr
+*.cdt
+*.mrn
+*.cnk*
+*.dds
+*.wem
+*.bnk
+manifest.json
+assets/
+out/
+_reports/
+
+node_modules/
